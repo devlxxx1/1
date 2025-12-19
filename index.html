@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style1.css"> 
+    <title>Методи шифрування: Шифр Цезаря</title>
+</head>
+<body>
+<style>
+    /* Стилі для завдань */
+    .task-box {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+    .red { color: red; font-weight: bold; }
+    #image { width: 200px; height: auto; display: block; margin: 10px 0; }
+</style>
+
+<section id="js-practical-tasks">
+    <h2>Практична робота з JavaScript (Завдання 1-9)</h2>
+
+    <div class="task-box">
+        <h1 id="header">Завдання 1: Привіт, світ!</h1>
+        <p id="text">Завдання 2: Цей текст зміниться.</p>
+        <button id="changeTextButton">Змінити текст</button>
+    </div>
+
+    <div class="task-box">
+        <h3>Завдання 3 та 4: Робота з абзацами</h3>
+        <button id="addParagraphButton">Додати абзац</button>
+        <button id="removeLastParagraph">Видалити останній абзац</button>
+    </div>
+
+    <div class="task-box">
+        <h3>Завдання 5, 6, 9: Стилі та класи</h3>
+        <button id="changeBackgroundColor">Змінити фон сторінки</button>
+        <p id="hoverText">Наведіть курсор сюди (Завдання 6)</p>
+        <p id="styledText">Цей текст стане червоним через клас (Завдання 9)</p>
+        <button id="addClassButton">Додати клас .red</button>
+    </div>
+
+    <div class="task-box">
+        <h3>Завдання 7: Валідація форми</h3>
+        <form id="emailForm">
+            <input type="email" id="email" placeholder="Електронна пошта" required>
+            <button type="submit">Надіслати</button>
+        </form>
+    </div>
+
+    <div class="task-box">
+    <h3>Завдання 8: Зміна атрибутів (безпечний варіант)</h3>
+    <div id="image-placeholder" style="width: 200px; height: 150px; background-color: blue; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 10px;">
+        Зображення 1
+    </div>
+    <button id="changeImage">Змінити стан</button>
+</div>
+</section>
+
+<script>
+    // Завдання 1: Вивід у консоль
+  const header = document.getElementById("header");
+    if (header) {
+        alert("Завдання 1: " + header.innerText);
+    }
+
+    // Завдання 2: Зміна тексту
+    document.getElementById("changeTextButton").onclick = function() {
+        document.getElementById("text").innerText = "Текст успішно змінено!";
+    };
+
+    // Завдання 3: Додавання елементів
+    document.getElementById("addParagraphButton").onclick = function() {
+        const newParagraph = document.createElement("p");
+        newParagraph.innerText = "Це новий доданий абзац!";
+        newParagraph.className = "dynamic-p";
+        document.getElementById("js-practical-tasks").appendChild(newParagraph);
+    };
+
+    // Завдання 4: Видалення останнього елемента
+    document.getElementById("removeLastParagraph").onclick = function() {
+        const paragraphs = document.getElementsByClassName("dynamic-p");
+        if (paragraphs.length > 0) {
+            paragraphs[paragraphs.length - 1].remove();
+        } else {
+            alert("Немає динамічних абзаців для видалення!");
+        }
+    };
+
+    // Завдання 5: Зміна фону
+    document.getElementById("changeBackgroundColor").onclick = function() {
+        document.body.style.backgroundColor = "#e0f7fa";
+    };
+
+    // Завдання 6: Обробка подій (hover)
+    const hoverText = document.getElementById("hoverText");
+    hoverText.onmouseover = function() { this.style.color = "blue"; this.style.fontWeight = "bold"; };
+    hoverText.onmouseout = function() { this.style.color = "black"; this.style.fontWeight = "normal"; };
+
+    // Завдання 7: Валідація
+    document.getElementById("emailForm").onsubmit = function(event) {
+        const email = document.getElementById("email").value;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("Невірний формат електронної пошти!");
+            event.preventDefault();
+        } else {
+            alert("Форму успішно валідовано!");
+            event.preventDefault(); // Щоб сторінка не перезавантажувалась у прикладі
+        }
+    };
+
+    // Завдання 8: Зміна src
+const imgBlock = document.getElementById("image-placeholder");
+    document.getElementById("changeImage").onclick = function() {
+        try {
+            if (imgBlock.style.backgroundColor === "blue") {
+                imgBlock.style.backgroundColor = "red";
+                imgBlock.innerText = "Зображення 2";
+            } else {
+                imgBlock.style.backgroundColor = "blue";
+                imgBlock.innerText = "Зображення 1";
+            }
+        } catch (e) {
+            console.error("Помилка у Завданні 8: ", e.message);
+        }
+    };
+
+
+    // Завдання 9: Використання класів
+const styledBtn = document.getElementById("addClassButton");
+    if (styledBtn) {
+        styledBtn.onclick = function() {
+            const el = document.getElementById("styledText");
+            if (el) el.classList.toggle("red");
+        };
+    }
+</script>
+
+        
+</body>
+</html>
